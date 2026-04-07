@@ -1,0 +1,52 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Upload | Object Detection{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-9">
+            <div class="card border-0 shadow-sm p-4 upload-card">
+                <div class="mb-4">
+                    <span class="section-kicker">Detection Workspace</span>
+                    <h2 class="h3 mb-2">Upload Media for Analysis</h2>
+                    <p class="text-secondary mb-0">Accepted formats: .jpg, .jpeg, .png, .mp4</p>
+                </div>
+
+                <form action="{% url 'detection:detect' %}" method="post" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Input Type</label>
+                        <div class="d-flex gap-4 flex-wrap radio-group">
+                            {{ form.file_type }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold" for="id_file">File</label>
+                        <div id="dropZone" class="drop-zone rounded-4 p-5 text-center">
+                            <div class="drop-zone-icon mb-3">⬆</div>
+                            <p class="mb-2 fs-5 fw-semibold">Drag and drop or browse files</p>
+                            <p class="text-muted small mb-3">Choose a single image or video file from your computer.</p>
+                            {{ form.file }}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2">
+                        <small class="text-muted">Image limit: 10MB | Video limit: 50MB</small>
+                        <button type="submit" class="btn btn-primary btn-lg px-4" id="submitBtn">Run Analysis</button>
+                    </div>
+                </form>
+
+                <div id="loadingOverlay" class="loading-overlay d-none">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-3 mb-0 fw-semibold">Processing file, please wait...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

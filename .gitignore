@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# App runtime artifacts
+.env
+media/temp/
+media/processed/
+staticfiles/
+db.sqlite3
+
+docs

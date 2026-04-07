@@ -1,0 +1,88 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Results | Object Detection{% endblock %}
+
+{% block content %}
+<section class="container pb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <span class="section-kicker">Analysis Report</span>
+            <h2 class="h3 mb-0">Detection Results</h2>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'detection:upload' %}" class="btn btn-outline-primary">Analyze Another File</a>
+            <a href="{{ processed_url }}" class="btn btn-primary" download="{{ download_name }}">Download Output</a>
+            <!-- <button class="btn btn-outline-secondary" id="copyShareBtn" data-share-url="{{ share_url }}">Copy Share Link</button> -->
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-3 h-100 result-card">
+                <h3 class="h6 text-uppercase text-muted">Original Input</h3>
+                {% if file_type == 'image' %}
+                    <img src="{{ original_url }}" alt="Original input" class="img-fluid rounded">
+                {% else %}
+                    <video controls class="w-100 rounded" preload="metadata">
+                        <source src="{{ original_url }}" type="video/mp4">
+                    </video>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-3 h-100 result-card">
+                <h3 class="h6 text-uppercase text-muted">Annotated Output</h3>
+                {% if file_type == 'image' %}
+                    <img src="{{ processed_url }}" alt="Processed output" class="img-fluid rounded">
+                {% else %}
+                    <video controls class="w-100 rounded" preload="metadata">
+                        <source src="{{ processed_url }}" type="video/mp4">
+                    </video>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mt-4 summary-card">
+        <h3 class="h5 mb-3">Metadata Summary</h3>
+        <div class="row g-3 mt-1">
+            <div class="col-sm-6 col-md-4"><strong>Detections:</strong> {{ metadata.detections_count }}</div>
+            <div class="col-sm-6 col-md-4"><strong>Processing Time:</strong> {{ metadata.processing_time }}s</div>
+            <div class="col-sm-6 col-md-4"><strong>Dimensions:</strong> {{ metadata.dimensions }}</div>
+            <div class="col-sm-6 col-md-4"><strong>File Size:</strong> {{ metadata.file_size_mb }} MB</div>
+            {% if metadata.fps %}<div class="col-sm-6 col-md-4"><strong>FPS:</strong> {{ metadata.fps }}</div>{% endif %}
+            {% if metadata.total_frames %}<div class="col-sm-6 col-md-4"><strong>Total Frames:</strong> {{ metadata.total_frames }}</div>{% endif %}
+        </div>
+
+        <hr>
+
+        <h4 class="h6 text-uppercase text-muted">Detected Classes</h4>
+        {% if metadata.detections %}
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Confidence / Hits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for det in metadata.detections %}
+                        <tr>
+                            <td>{{ det.label }}</td>
+                            {% if det.hits %}
+                                <td>{{ det.hits }} frame hits</td>
+                            {% else %}
+                                <td>{{ det.score }}</td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="mb-0 text-muted">No objects detected above threshold.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

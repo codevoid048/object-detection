@@ -1,0 +1,18 @@
+[project]
+name = "e10"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django==5.0.0",
+    "django-cors-headers==4.3.1",
+    "djangorestframework==3.15.1",
+    "gunicorn==21.2.0",
+    "numpy<2",
+    "onnxruntime>=1.24.4",
+    "opencv-python==4.9.0.80",
+    "pillow==10.1.0",
+    "python-decouple==3.8",
+    "whitenoise==6.6.0",
+]

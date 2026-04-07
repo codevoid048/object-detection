@@ -1,0 +1,68 @@
+{% extends 'detection/base.html' %}
+
+{% block title %}Landing | Object Detection{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="hero-shell p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="section-kicker">Computer Vision Platform</span>
+                    <h1 class="display-5 fw-bold mb-3 hero-title">Real-Time Object Detection in Adverse Weather Conditions</h1>
+                    <p class="lead text-secondary mb-4 hero-copy">
+                        Upload image or video inputs and run CPU-only YOLO ONNX inference to detect critical road objects in rain, fog, and low-visibility scenarios.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'detection:upload' %}" class="btn btn-primary btn-lg px-4">Launch Demo</a>
+                        <a href="#capabilities" class="btn btn-outline-light btn-lg px-4 text-dark border-secondary">View Capabilities</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm p-4 stat-card">
+                        <p class="text-uppercase text-muted small mb-2">Operational Stack</p>
+                        <h2 class="h4 mb-3">Local inference, production-ready delivery</h2>
+                        <ul class="list-unstyled mb-0 small text-secondary stack-list">
+                            <li>Django 5 + Bootstrap 5</li>
+                            <li>ONNX Runtime on CPU</li>
+                            <li>OpenCV and Pillow annotation pipeline</li>
+                            <li>Render deployment with Whitenoise</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="capabilities" class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-white shadow-sm">
+                    <h3 class="h5">Problem Statement</h3>
+                    <p class="text-secondary mb-0">
+                        Driving and monitoring systems must maintain detection accuracy when weather conditions reduce visibility and degrade image quality.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-white shadow-sm">
+                    <h3 class="h5">Objectives</h3>
+                    <p class="text-secondary mb-0">
+                        Build a robust local pipeline that processes uploaded media, annotates detections, and reports performance metrics without external APIs.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4 rounded-4 border bg-white shadow-sm">
+                    <h3 class="h5">Deployment</h3>
+                    <p class="text-secondary mb-0">
+                        Designed for Render with static asset handling, environment-based configuration, and a CPU-only model runtime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
